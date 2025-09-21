@@ -1,0 +1,170 @@
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Absensi XI TKJ 2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      text-align: center;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    p.description {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+    .radio-group {
+      margin-bottom: 1rem;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+    button {
+      width: 100%;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .success-message {
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Form Absensi XI TKJ 2</h1>
+    <p class="description">Silakan isi data absensi dengan benar di bawah ini:</p>
+    <form id="attendanceForm" novalidate>
+      <label for="name">Nama Lengkap</label>
+      <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" />
+      <div id="errorName" class="error"></div>
+
+      <label for="absenceNumber">Nomor Absen</label>
+      <input type="number" id="absenceNumber" name="absenceNumber" placeholder="Masukkan nomor absen" min="1" />
+      <div id="errorAbsenceNumber" class="error"></div>
+
+      <label>Kehadiran</label>
+      <div class="radio-group">
+        <label><input type="radio" name="status" value="Hadir" /> Hadir</label><br />
+        <label><input type="radio" name="status" value="Izin" /> Izin</label><br />
+        <label><input type="radio" name="status" value="Sakit" /> Sakit</label><br />
+        <label><input type="radio" name="status" value="Alpha" /> Alpha</label>
+      </div>
+      <div id="errorStatus" class="error"></div>
+
+      <button type="submit">Submit</button>
+    </form>
+    <div id="successMessage" class="success-message" style="display:none;">
+      ✅ Data kehadiran berhasil disimpan!
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('attendanceForm');
+    const errorName = document.getElementById('errorName');
+    const errorAbsenceNumber = document.getElementById('errorAbsenceNumber');
+    const errorStatus = document.getElementById('errorStatus');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Clear previous errors
+      errorName.textContent = '';
+      errorAbsenceNumber.textContent = '';
+      errorStatus.textContent = '';
+      successMessage.style.display = 'none';
+
+      // Get form values
+      const name = form.name.value.trim();
+      const absenceNumber = form.absenceNumber.value.trim();
+      const status = form.status.value;
+
+      let hasError = false;
+
+      if (!name) {
+        errorName.textContent = 'Nama Lengkap wajib diisi';
+        hasError = true;
+      }
+      if (!absenceNumber) {
+        errorAbsenceNumber.textContent = 'Nomor Absen wajib diisi';
+        hasError = true;
+      } else if (parseInt(absenceNumber) <= 0) {
+        errorAbsenceNumber.textContent = 'Nomor Absen harus lebih dari 0';
+        hasError = true;
+      }
+      if (!status) {
+        errorStatus.textContent = 'Status kehadiran wajib dipilih';
+        hasError = true;
+      }
+
+      if (!hasError) {
+        // Simulate saving data
+        console.log('Data Absensi:', { name, absenceNumber, status });
+
+        // Show success message
+        successMessage.style.display = 'block';
+
+        // Reset form
+        form.reset();
+
+        // Hide success message after 3 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
